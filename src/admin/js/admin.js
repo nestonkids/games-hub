@@ -225,6 +225,7 @@ $('fetch-info').addEventListener('click', async () => {
       if (info.title) F.title.value = info.title;
       if (info.author) F.author.value = info.author;
       if (info.thumbnail) F.thumbnail.value = info.thumbnail;
+      if (info.description) F.description.value = info.description;
       sayForm('game.jsonから取得しました');
     }
     updateThumbPreview();

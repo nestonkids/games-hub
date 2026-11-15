@@ -99,8 +99,8 @@ async function adminScratchInfo(id) {
   });
 }
 
-// 生徒が公開したゲームのURL直下にある game.json を取得し、タイトル・作者・サムネイルを自動入力する
-// (sample-web-game/AGENTS.md で定めている game.json の形式: { title, author, thumbnail })
+// 生徒が公開したゲームのURL直下にある game.json を取得し、タイトル・作者・サムネイル・説明を自動入力する
+// (sample-web-game/AGENTS.md で定めている game.json の形式: { title, author, thumbnail, description })
 async function adminGameJsonInfo(rawUrl) {
   const gameJsonUrl = buildGameJsonUrl(rawUrl);
   const controller = new AbortController();
@@ -127,6 +127,7 @@ async function adminGameJsonInfo(rawUrl) {
     title: clean(data.title, 60),
     author: clean(data.author, 40),
     thumbnail: /^https:\/\//.test(thumbnail) ? thumbnail : '',
+    description: cleanMultiline(data.description, 300),
   });
 }
 

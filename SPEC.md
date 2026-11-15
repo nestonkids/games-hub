@@ -142,7 +142,7 @@ neston-games-hub/
 | URLのパターン | 取得先 | 取得できる項目 |
 |---|---|---|
 | `scratch.mit.edu/projects/<ID>` または `turbowarp.org/<ID>` | Scratch公式API(Worker経由で中継。ブラウザから直接呼ぶとCORSで弾かれるため) | タイトル・作者・説明(使い方 or Notes and Credits)・サムネイル |
-| それ以外のURL | そのURL直下の `game.json`(生徒が公開する、`sample-web-game/AGENTS.md` で定める形式) | タイトル・作者・サムネイル |
+| それ以外のURL | そのURL直下の `game.json`(生徒が公開する、`sample-web-game/AGENTS.md` で定める形式) | タイトル・作者・サムネイル・説明(`description`、省略可) |
 
 `game.json` 取得時は、https限定・5秒タイムアウト・レスポンス50KB上限などの制限をかけて、生徒のURLを安全に取得する。
 
@@ -184,7 +184,7 @@ Claude Code・ChatGPTなどのAIコーディングエージェントと一緒に
 - 素のHTML・CSS・JavaScriptのみ(ビルド不要)。外部ライブラリは一般的によく使われているもの(Phaser、p5.js、GSANなど)ならCDN経由で利用可。
 - コードはシンプルに、まとまった処理の前には日本語でコメント。
 - 内容・表現について、年齢的にふさわしくない表現を禁止する基準を明記。
-- 公開時は、リポジトリ直下に `game.json`(`{ title, author, thumbnail }`)を作成する(4.3節の自動取得機能が読み取る)。
+- 公開時は、リポジトリ直下に `game.json`(`{ title, author, thumbnail, description }`。`description` は省略可)を作成する(4.3節の自動取得機能が読み取る)。
 - GitHubリポジトリ名は `苗字(ローマ字)-名前の頭文字-アプリ名` の形式にする(例: `yamada-t-dice-game`)。
 
 (以前あった素のコード向けテンプレート `src/student-template/` は、実際には1件も使われず目的が重複していたため削除済み)
