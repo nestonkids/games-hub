@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "src/front/**"
+      - "sample-web-game/**"
   workflow_dispatch:
 
 permissions:
@@ -30,6 +31,13 @@ jobs:
         run: |
           VERSION="$(TZ=Asia/Tokyo date +'%Y-%m-%d %H:%M') (${GITHUB_SHA::7})"
           echo "window.HUB_VERSION = '${VERSION}';" > src/front/js/version.js
+          echo "VERSION=${VERSION}" >> "$GITHUB_ENV"
+      # 生徒のAIが取得する最新版AGENTS.mdを公開する。「最終更新:」の行を日時入りに置き換え、最新かどうかを比べられるようにする
+      - name: Publish student AGENTS.md
+        run: |
+          mkdir -p src/front/sample-web-game
+          sed "s|^最終更新:.*|最終更新: ${VERSION}|" sample-web-game/AGENTS.md > src/front/sample-web-game/AGENTS.md
+          grep -n "^最終更新:" src/front/sample-web-game/AGENTS.md
       - uses: actions/upload-pages-artifact@v3
         with:
           path: src/front

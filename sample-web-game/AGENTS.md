@@ -3,6 +3,28 @@
 このディレクトリは、生徒がAI(Claude CodeやChatGPTなど)と一緒にWebゲームを作るためのサンプル・ひな形です。
 AIコーディングエージェントがこのディレクトリ配下で作業するときは、このファイルの内容に従ってください。
 
+最終更新: dev(公開時に自動で入る)
+
+## このファイルを最新にする
+
+このファイルは先生がときどき更新します。生徒から「AGENTS.mdを最新にして」「ルールを更新して」などと頼まれたら、次の手順で行ってください。
+
+最新版の置き場所: `https://nestonkids.github.io/games-hub/sample-web-game/AGENTS.md`
+
+1. 最新版を、**中身をそのまま**取得する(要約させず、`curl` などでファイルとして保存する)。
+   ```bash
+   curl -fsSL https://nestonkids.github.io/games-hub/sample-web-game/AGENTS.md -o AGENTS.latest.md
+   ```
+   (Windowsの PowerShell なら `Invoke-WebRequest <URL> -OutFile AGENTS.latest.md`)
+2. 取得したファイルの `最終更新:` の行と、今の `AGENTS.md` の `最終更新:` の行を比べる。
+   - 同じなら「すでに最新です(最終更新: ○○)」と生徒に伝えて、`AGENTS.latest.md` を削除して終わる。
+   - 違えば、`AGENTS.md` にこのファイルが手で書き換えられた部分がないか差分を確認し、あれば生徒に伝えてから、`AGENTS.latest.md` の内容で `AGENTS.md` を置き換える。
+3. `AGENTS.latest.md` を削除する。
+4. 「いつの版からいつの版に更新したか」と、変わったルールのおもな内容(日本語で短く)を生徒に伝える。
+5. 取得に失敗したとき(ネットワークに繋がらない・404など)は、`AGENTS.md` を書き換えず、失敗したことを生徒に伝える。
+
+更新したあとは、新しい `AGENTS.md` の内容に従って作業する。
+
 ## このプロジェクトについて
 
 生徒が自分で考えたWebゲームをAIの力を借りて作り、「NESTON Games Hub」というポータルサイトに登録・公開することが目的です。

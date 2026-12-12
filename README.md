@@ -37,6 +37,7 @@
 - `worker/admin/` … 管理側API(Cloudflare Workers)。ゲーム編集・コメント承認。Cloudflare Accessで保護
 - `worker/schema.sql` … D1データベース(`games` / `comments`)のテーブル定義
 - `sample-web-game/` … 生徒がAIエージェントと一緒にゲームを作るときのルール(`AGENTS.md`)
+  - デプロイ時に `https://nestonkids.github.io/games-hub/sample-web-game/AGENTS.md` として自動公開される(冒頭の `最終更新:` が日時入りになる)。生徒は自分のリポジトリで、AIに「AGENTS.mdを最新にして」と頼むと最新版を取得できる。内容を更新したら、`main` へのpushだけで配布される。リポジトリ上の `最終更新:` の行は `dev` のまま残す。
 
 ### 起動方式
 `src/front/js/app.js` の `launchMode` 定数で固定(現在は `"modal"`)。切り替える場合はコードを直接編集する:
