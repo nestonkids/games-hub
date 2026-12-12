@@ -4,6 +4,7 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "display_override": ["fullscreen", "standalone"],
   "background_color": "#fff7fb",
   "theme_color": "#ff8fb3",
   "lang": "ja",

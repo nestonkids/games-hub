@@ -280,7 +280,7 @@ function openModal(game) {
 // クリック操作の中でしか許可されないのでopenModalから呼ぶ。iPhoneなど非対応の端末や、
 // ホーム画面から起動済み(すでにUIなし)のときは何もしない。
 function enterFullscreen() {
-  if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) return;
+  if (window.matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches || navigator.standalone) return;
   const request = modal.requestFullscreen || modal.webkitRequestFullscreen;
   if (!request || document.fullscreenElement || document.webkitFullscreenElement) return;
   try {
