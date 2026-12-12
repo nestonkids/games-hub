@@ -197,7 +197,7 @@ Claude Code・ChatGPTなどのAIコーディングエージェントと一緒に
 - 内容・表現について、年齢的にふさわしくない表現を禁止する基準を明記。
 - 公開時は、リポジトリ直下に `game.json`(`{ title, author, thumbnail, description }`。`description` は省略可)を作成する(4.3節の自動取得機能が読み取る)。
 - GitHubリポジトリ名は `苗字(ローマ字)-名前の頭文字-アプリ名` の形式にする(例: `yamada-t-dice-game`)。
-- **最新版の配布**: `sample-web-game/AGENTS.md` は、GitHub Actions(`pages.yml` の「Publish student AGENTS.md」)がポータルと一緒に `https://nestonkids.github.io/games-hub/sample-web-game/AGENTS.md` として公開する。ファイル冒頭の `最終更新:` の行(リポジトリ上は `dev`)をデプロイ日時とコミットIDに置き換えて公開するので、生徒の手元の版と日時を比べて最新かどうか確認できる。生徒が「AGENTS.mdを最新にして」とAIに頼むと、AIがファイル内の「このファイルを最新にする」節の手順に従い、`curl` で取得して比較・置き換えを行う。`sample-web-game/**` の変更でもワークフローが動く。
+- **最新版の配布**: `sample-web-game/AGENTS.md` は、`main` に置かれたファイルを `https://raw.githubusercontent.com/nestonkids/games-hub/main/sample-web-game/AGENTS.md` から取得して配る(ワークフローは使わない。リポジトリはpublic)。ファイル冒頭の `最終更新:`(`YYYY-MM-DD HH:MM`、日本時間)は、**ファイルを変更するたびに同じコミットで手動更新する**(ルートの `AGENTS.md` に規則あり)。生徒の手元の版とこの日時を比べて、最新かどうか確認できる。生徒が「AGENTS.mdを最新にして」とAIに頼むと、AIがファイル内の「このファイルを最新にする」節の手順に従い、`curl` で取得して比較・置き換えを行う。rawのURLは数分キャッシュされることがある。
 - タブレット・スマホでも遊べるよう、viewport指定・画面サイズへの追従・タッチ操作対応・`touch-action: none` などのルールを定めている。
 - 公開時は、AIエージェントが `gh`(GitHub CLI)で `nestonkids` Organization へのpublicリポジトリ作成・push・GitHub Pages有効化までを代行できる。公開URLは `https://nestonkids.github.io/<リポジトリ名>/`。実行には `gh` のインストールと、`nestonkids` にリポジトリを作成できる権限でのログインが必要。公開前に必ず生徒へ「誰でも見られる状態になる」ことを伝えて了解を得る。
 

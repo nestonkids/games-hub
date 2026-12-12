@@ -3,17 +3,17 @@
 このディレクトリは、生徒がAI(Claude CodeやChatGPTなど)と一緒にWebゲームを作るためのサンプル・ひな形です。
 AIコーディングエージェントがこのディレクトリ配下で作業するときは、このファイルの内容に従ってください。
 
-最終更新: dev(公開時に自動で入る)
+最終更新: 2026-12-12 13:57
 
 ## このファイルを最新にする
 
 このファイルは先生がときどき更新します。生徒から「AGENTS.mdを最新にして」「ルールを更新して」などと頼まれたら、次の手順で行ってください。
 
-最新版の置き場所: `https://nestonkids.github.io/games-hub/sample-web-game/AGENTS.md`
+最新版の置き場所: `https://raw.githubusercontent.com/nestonkids/games-hub/main/sample-web-game/AGENTS.md`
 
 1. 最新版を、**中身をそのまま**取得する(要約させず、`curl` などでファイルとして保存する)。
    ```bash
-   curl -fsSL https://nestonkids.github.io/games-hub/sample-web-game/AGENTS.md -o AGENTS.latest.md
+   curl -fsSL https://raw.githubusercontent.com/nestonkids/games-hub/main/sample-web-game/AGENTS.md -o AGENTS.latest.md
    ```
    (Windowsの PowerShell なら `Invoke-WebRequest <URL> -OutFile AGENTS.latest.md`)
 2. 取得したファイルの `最終更新:` の行と、今の `AGENTS.md` の `最終更新:` の行を比べる。
