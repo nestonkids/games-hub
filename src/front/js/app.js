@@ -291,6 +291,22 @@ function enterFullscreen() {
   } catch (e) { /* 全画面にできなくても、通常のモーダルとして遊べる */ }
 }
 
+// PWAを全画面(display-mode: fullscreen)で起動しても、Androidは別のアプリに切り替えて戻るとシステムのバーが
+// 再表示される。全画面への復帰はタッチなどの操作の中でしか許可されないので、戻ったあとの最初のタッチで入り直す。
+if (window.matchMedia('(display-mode: fullscreen)').matches) {
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible') return;
+    document.addEventListener('pointerup', reenterFullscreen, { once: true, capture: true });
+  });
+}
+function reenterFullscreen() {
+  if (document.fullscreenElement) return;
+  try {
+    const result = document.documentElement.requestFullscreen();
+    if (result && result.catch) result.catch(() => {});
+  } catch (e) { /* 入り直せなくても、そのまま使える */ }
+}
+
 // モーダルを閉じる：iframeを削除して、音や処理を止める
 function closeModal() {
   const exit = document.exitFullscreen || document.webkitExitFullscreen;

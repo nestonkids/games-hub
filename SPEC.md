@@ -109,6 +109,7 @@ neston-games-hub/
 - モーダルの高さは `100dvh`(未対応ブラウザ向けに `100vh` も併記)と `env(safe-area-inset-*)` で、アドレスバーの出入りやノッチによるはみ出し・余白を防ぐ。`viewport` には `viewport-fit=cover` を指定している。
 - PWA対応: `src/front/manifest.json`(`display: standalone`)と `apple-touch-icon`・`apple-mobile-web-app-capable` を用意し、「ホーム画面に追加」から起動するとブラウザのUIが一切出ない。アイコンは `assets/img/icon-180.png` / `icon-192.png` / `icon-512.png`。Service Worker(オフライン対応)は持たない。
   - PWA起動時にステータスバー/タイトルバー分だけ画面が狭くなるのを減らすため、`display_override: ["fullscreen", "standalone"]`(Android・PCのChrome/Edgeでバーなしの全画面。非対応なら standalone)と、iOSの `apple-mobile-web-app-status-bar-style: black-translucent`(ステータスバーの下まで表示を広げる。はみ出し分は `env(safe-area-inset-top)` で避ける)を指定している。
+  - Androidは全画面(`display-mode: fullscreen`)で起動しても、別のアプリから戻るとシステムのバーが再表示される。全画面への復帰はユーザー操作の中でしか許可されないため、`visibilitychange` で表示に戻ったあとの最初のタッチ(`pointerup`)で `requestFullscreen()` を呼んで入り直す(`app.js`)。
 - 狭い画面・高さの低い画面では、モーダル上部のバーを細くしてゲームの表示領域を広げる。
 
 ### 3.4 コメント機能(API利用時のみ)
