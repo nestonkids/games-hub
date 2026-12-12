@@ -255,11 +255,30 @@ function openModal(game) {
   modalBody.replaceChildren(iframe);
   modal.hidden = false;
   document.body.classList.add('modal-open');
+  enterFullscreen();
   iframe.focus();
+}
+
+// ブラウザのUI(アドレスバーなど)を隠すため、モーダルごと全画面にする。
+// クリック操作の中でしか許可されないのでopenModalから呼ぶ。iPhoneなど非対応の端末や、
+// ホーム画面から起動済み(すでにUIなし)のときは何もしない。
+function enterFullscreen() {
+  if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) return;
+  const request = modal.requestFullscreen || modal.webkitRequestFullscreen;
+  if (!request || document.fullscreenElement || document.webkitFullscreenElement) return;
+  try {
+    const result = request.call(modal);
+    if (result && result.catch) result.catch(() => {});
+  } catch (e) { /* 全画面にできなくても、通常のモーダルとして遊べる */ }
 }
 
 // モーダルを閉じる：iframeを削除して、音や処理を止める
 function closeModal() {
+  const exit = document.exitFullscreen || document.webkitExitFullscreen;
+  if (exit && (document.fullscreenElement || document.webkitFullscreenElement)) {
+    const result = exit.call(document);
+    if (result && result.catch) result.catch(() => {});
+  }
   modalBody.replaceChildren();
   modal.hidden = true;
   document.body.classList.remove('modal-open');

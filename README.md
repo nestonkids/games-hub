@@ -10,6 +10,10 @@
 - 誰でも閲覧できる。ゲームのカードをクリックするとモーダルで開いて遊べる。
 - カード下の「💬」ボタンからコメントを書ける。投稿したコメントは「承認待ち」になり、管理画面で承認されるまでは自分以外には表示されない。
 - 一覧は投稿が新しい順に表示される(並び順の変更はできない)。
+- タブレット・スマホでも遊べる。ゲームを開くと、対応している端末では自動で全画面表示になる(iPhoneのSafariは非対応)。
+- **ブラウザのUI(アドレスバーなど)を完全に消したいとき**は、ホーム画面に追加して、そのアイコンから起動する。
+  - iPad/iPhone(Safari): 共有ボタン →「ホーム画面に追加」
+  - Android(Chrome): メニュー →「ホーム画面に追加」または「アプリをインストール」
 
 ### 管理画面(admin)
 - URL: https://neston-games-hub-admin.pages.dev/
@@ -22,6 +26,7 @@
 ### 構成
 - `src/front/` … 公開ポータル本体(GitHub Actionsで GitHub Pages に公開)
   - `index.html` / `css/style.css` / `js/app.js` / `js/config.js`
+  - `manifest.json` / `assets/img/icon-*.png` … 「ホーム画面に追加」用(PWA)の設定とアイコン
   - `assets/thumbs/` … サムネイル画像を置く場所(管理画面でサムネイルURLに相対パス`assets/thumbs/xxx.png`を指定した場合用。4:3推奨)
 - `src/admin/` … 管理画面(Cloudflare Pagesにのみデプロイ。GitHub Pagesには公開しない)
   - `index.html` / `css/admin.css` / `js/admin.js` / `js/config.js`

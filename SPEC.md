@@ -32,6 +32,7 @@ neston-games-hub/
 │  │  ├─ index.html
 │  │  ├─ css/style.css
 │  │  ├─ js/app.js, js/config.js
+│  │  ├─ manifest.json, assets/img/icon-*.png  「ホーム画面に追加」用(PWA)
 │  │  └─ assets/thumbs/ サムネイル画像を置く場所(管理画面でサムネイルURLに相対パスを指定した場合用)
 │  ├─ admin/            管理画面(Cloudflare Pagesにのみデプロイ)
 │  │  ├─ index.html
@@ -100,6 +101,12 @@ neston-games-hub/
 ```
 - `allow-pointer-lock` は、マウスを動かし続けて視点やキャラクターを操作するタイプのゲーム(Pointer Lock APIを使うもの)が動作するために必要。
 - `loading="lazy"` は、iframe を開くときに動的生成するので付けていない。
+
+**タブレット・スマホ対応(ブラウザのUIを隠す工夫)**
+- モーダルを開くとき、クリック操作の中で `requestFullscreen()` を呼んで全画面にする(`webkit` 接頭辞もフォールバックで対応)。閉じるときに解除する。非対応の端末(iPhoneのSafariなど)や、ホーム画面から起動済みの場合は何もしない。
+- モーダルの高さは `100dvh`(未対応ブラウザ向けに `100vh` も併記)と `env(safe-area-inset-*)` で、アドレスバーの出入りやノッチによるはみ出し・余白を防ぐ。`viewport` には `viewport-fit=cover` を指定している。
+- PWA対応: `src/front/manifest.json`(`display: standalone`)と `apple-touch-icon`・`apple-mobile-web-app-capable` を用意し、「ホーム画面に追加」から起動するとブラウザのUIが一切出ない。アイコンは `assets/img/icon-180.png` / `icon-192.png` / `icon-512.png`。Service Worker(オフライン対応)は持たない。
+- 狭い画面・高さの低い画面では、モーダル上部のバーを細くしてゲームの表示領域を広げる。
 
 ### 3.4 コメント機能(API利用時のみ)
 - カード下の「💬」ボタン、またはモーダル内の「💬 コメント」ボタンから開く。
@@ -186,6 +193,7 @@ Claude Code・ChatGPTなどのAIコーディングエージェントと一緒に
 - 内容・表現について、年齢的にふさわしくない表現を禁止する基準を明記。
 - 公開時は、リポジトリ直下に `game.json`(`{ title, author, thumbnail, description }`。`description` は省略可)を作成する(4.3節の自動取得機能が読み取る)。
 - GitHubリポジトリ名は `苗字(ローマ字)-名前の頭文字-アプリ名` の形式にする(例: `yamada-t-dice-game`)。
+- タブレット・スマホでも遊べるよう、viewport指定・画面サイズへの追従・タッチ操作対応・`touch-action: none` などのルールを定めている。
 - 公開時は、AIエージェントが `gh`(GitHub CLI)で `nestonkids` Organization へのpublicリポジトリ作成・push・GitHub Pages有効化までを代行できる。公開URLは `https://nestonkids.github.io/<リポジトリ名>/`。実行には `gh` のインストールと、`nestonkids` にリポジトリを作成できる権限でのログインが必要。公開前に必ず生徒へ「誰でも見られる状態になる」ことを伝えて了解を得る。
 
 (以前あった素のコード向けテンプレート `src/student-template/` は、実際には1件も使われず目的が重複していたため削除済み)

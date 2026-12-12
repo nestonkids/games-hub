@@ -52,7 +52,10 @@ main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 32px; }
 .footer-logo { height: 20px; width: auto; }
 
 /* モーダル（全画面） */
-.modal { position: fixed; inset: 0; z-index: 100; background: #111; display: flex; flex-direction: column; }
+/* iOS Safariはアドレスバーの出入りで100vhがずれるため、使える範囲にぴったり合う100dvhを優先する */
+.modal { position: fixed; inset: 0; height: 100vh; height: 100dvh; z-index: 100; background: #111;
+  display: flex; flex-direction: column;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
 .modal[hidden] { display: none; }
 /* バーは常に画面の上に表示する。一覧ページのヘッダーと同じにじ色グラデーション */
 .modal-bar { flex: none; display: flex; align-items: center; gap: 10px;
@@ -72,6 +75,21 @@ main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 32px; }
 .desc-text { margin: 0 0 16px; max-height: 50vh; overflow-y: auto; font-size: .95rem; line-height: 1.7; white-space: pre-wrap; }
 .modal-body iframe { flex: 1; width: 100%; height: 100%; border: 0; background: #000; }
 body.modal-open { overflow: hidden; }
+
+/* スマホ・縦持ちなど狭い画面：バーを細くして、ゲームの表示領域を広くする */
+@media (max-width: 600px) {
+  .modal-bar { gap: 6px; padding: 4px 8px; }
+  .modal-bar button { font-size: .75rem; padding: 6px 10px; }
+  .modal-bar #modal-title { font-size: .9rem; }
+}
+/* 横向きで高さが低いとき(スマホ・タブレット横持ち)も同様 */
+@media (max-height: 480px) {
+  .modal-bar { padding-top: 2px; padding-bottom: 2px; }
+}
+
+/* ノッチ(切り欠き)のある端末の横向きで、内容が隠れないようにする */
+.site-header, main, .site-footer {
+  padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
 
 /* いいね・コメントのボタン */
 .card-actions { display: flex; gap: 8px; padding: 0 16px 14px; }
