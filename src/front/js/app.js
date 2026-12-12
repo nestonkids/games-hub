@@ -9,7 +9,9 @@ const descTitle = document.getElementById('desc-title');
 const descText = document.getElementById('desc-text');
 const launchMode = 'modal'; // 'modal' = モーダルで開く / 'tab' = 別タブで開く
 
-const API = (window.HUB_CONFIG && window.HUB_CONFIG.apiBase || '').replace(/\/+$/, '');
+document.getElementById('site-version').textContent = 'バージョン: ' + (window.HUB_VERSION || '不明');
+
+const API =(window.HUB_CONFIG && window.HUB_CONFIG.apiBase || '').replace(/\/+$/, '');
 
 loadGames().catch(() => { listEl.textContent = 'ゲーム一覧を読み込めませんでした。'; });
 

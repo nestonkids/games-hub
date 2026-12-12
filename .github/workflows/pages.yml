@@ -25,6 +25,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      # 画面下に出すバージョン表示(キャッシュで古い画面が出ていないか確認する用)を、デプロイ時刻(日本時間)とコミットIDで上書きする
+      - name: Write version
+        run: |
+          VERSION="$(TZ=Asia/Tokyo date +'%Y-%m-%d %H:%M') (${GITHUB_SHA::7})"
+          echo "window.HUB_VERSION = '${VERSION}';" > src/front/js/version.js
       - uses: actions/upload-pages-artifact@v3
         with:
           path: src/front
