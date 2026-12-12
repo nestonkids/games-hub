@@ -120,8 +120,25 @@ function createActions(game) {
   cm.addEventListener('click', () => openComments(game));
   game.commentBtn = cm;
 
+  // 説明文はカード上では3行までに切り詰めているので、全文はこのボタンから読む
+  if (game.description) {
+    const desc = document.createElement('button');
+    desc.type = 'button';
+    desc.className = 'action-btn';
+    desc.textContent = '📖 せつめい';
+    desc.setAttribute('aria-label', game.title + ' のせつめいを全部読む');
+    desc.addEventListener('click', () => openDescription(game));
+    row.append(desc);
+  }
+
   row.append(cm);
   return row;
+}
+
+function openDescription(game) {
+  descTitle.textContent = game.title;
+  descText.textContent = game.description || '説明はありません。';
+  descDialog.showModal();
 }
 
 // コメントのダイアログ
@@ -287,10 +304,7 @@ function closeModal() {
 
 document.getElementById('modal-close').addEventListener('click', closeModal);
 document.getElementById('modal-desc').addEventListener('click', () => {
-  if (!modalGame) return;
-  descTitle.textContent = modalGame.title;
-  descText.textContent = modalGame.description || '説明はありません。';
-  descDialog.showModal();
+  if (modalGame) openDescription(modalGame);
 });
 document.getElementById('desc-close').addEventListener('click', () => descDialog.close());
 document.getElementById('desc-close-x').addEventListener('click', () => descDialog.close());
