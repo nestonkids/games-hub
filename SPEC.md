@@ -186,6 +186,7 @@ Claude Code・ChatGPTなどのAIコーディングエージェントと一緒に
 - 内容・表現について、年齢的にふさわしくない表現を禁止する基準を明記。
 - 公開時は、リポジトリ直下に `game.json`(`{ title, author, thumbnail, description }`。`description` は省略可)を作成する(4.3節の自動取得機能が読み取る)。
 - GitHubリポジトリ名は `苗字(ローマ字)-名前の頭文字-アプリ名` の形式にする(例: `yamada-t-dice-game`)。
+- 公開時は、AIエージェントが `gh`(GitHub CLI)で `nestonkids` Organization へのpublicリポジトリ作成・push・GitHub Pages有効化までを代行できる。公開URLは `https://nestonkids.github.io/<リポジトリ名>/`。実行には `gh` のインストールと、`nestonkids` にリポジトリを作成できる権限でのログインが必要。公開前に必ず生徒へ「誰でも見られる状態になる」ことを伝えて了解を得る。
 
 (以前あった素のコード向けテンプレート `src/student-template/` は、実際には1件も使われず目的が重複していたため削除済み)
 

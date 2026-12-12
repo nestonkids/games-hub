@@ -65,3 +65,38 @@ yamada-t-dice-game
 - 苗字・名前はすべてローマ字・小文字にする
 - 単語の区切りはハイフン( `-` )を使う
 - アプリ名は内容が分かる英語の単語にする(日本語のローマ字そのままは避ける)
+
+## GitHubでの公開(リポジトリ作成〜GitHub Pages)
+
+生徒から「公開したい」と頼まれたら、AIエージェントが `gh`(GitHub CLI)コマンドで、`nestonkids` Organization へのリポジトリ作成からGitHub Pagesでの公開までを代行できる。
+
+### 事前確認(満たしていなければ、公開せず生徒か先生に伝える)
+
+- `gh --version` で `gh` が使えること
+- `gh auth status` でログイン済みで、`nestonkids` にリポジトリを作る権限があること(未ログインなら、生徒か先生に `gh auth login` を実行してもらう)
+- `game.json` とサムネイル画像がこのディレクトリ直下にあり、内容が「公開用の情報」のルールを満たしていること(作者名が本名になっていないか、不適切な表現がないかも確認する)
+- リポジトリ名が、上の「GitHubリポジトリ名のルール」に合っていること
+
+### 公開の流れ
+
+実行前に、**リポジトリ名と「誰でも見られる状態で公開される」ことを生徒に伝え、了解をもらってから**進める。以下の `<リポジトリ名>` は決めた名前に置き換える。
+
+```bash
+# 1. まだGitリポジトリでなければ初期化して、最初のコミットを作る
+git init -b main
+git add .
+git commit -m "Add game"
+
+# 2. nestonkids にpublicリポジトリを作成し、そのままpushする
+gh repo create nestonkids/<リポジトリ名> --public --source=. --remote=origin --push
+
+# 3. GitHub Pages を有効にする(mainブランチの直下を公開)
+gh api -X POST repos/nestonkids/<リポジトリ名>/pages \
+  -f "source[branch]=main" -f "source[path]=/"
+```
+
+- 公開URLは `https://nestonkids.github.io/<リポジトリ名>/`。反映まで1〜2分かかることがある。
+- 公開状況は `gh api repos/nestonkids/<リポジトリ名>/pages --jq .status` で確認できる(`built` になれば完了)。
+- 公開できたら、**公開URLをそのまま生徒に伝える**。このURLをNESTON Games Hubの管理画面に入力して登録する(先生が行う)。
+- すでに同名のリポジトリがある場合は、上書きや削除はせず、生徒か先生に伝えて指示を待つ。
+- 公開後にゲームを直したときは `git add . && git commit -m "..." && git push` でよい(Pagesが自動で更新される)。
